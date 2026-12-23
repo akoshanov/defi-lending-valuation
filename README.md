@@ -1,41 +1,35 @@
-# Capital Budgeting Analysis of Establishing a DeFi Lending Platform
+# Capital budgeting for a DeFi lending platform in Hungary
 
-Finance and Accounting · Eötvös Loránd University, Faculty of Economics · November 2026  
+Would five years of lending income justify a $500,000 investment? I estimated annual free cash flows for a proposed platform and tested how much borrowing it would need to break even.
 
-[Research note](Research_Note.pdf) · [Defence slides](Defence_Slides.pdf) · [Computational supplement](Appendix.pdf)
+At a discount rate of 13.46%, the base case yields an NPV of **−$570,000**. Borrowing would have to reach **2.47 times** the projected volume each year for NPV to reach zero, holding other inputs fixed. I would test demand with a pilot before committing the full investment.
 
-## How much lending would justify the investment?
+## Reading guide
 
-I estimated the cash flows of a proposed lending platform in Hungary. At a 13.46% discount rate, the five-year base case has an NPV of approximately −$570,000. For NPV to reach zero, borrowing volume in each year would have to rise to 2.47 times the base projection, holding other inputs fixed.
+| File | What to look for |
+|---|---|
+| [Appendix](Appendix.pdf) | Valuation assumptions, simulation design, findings and references. |
+| [Defence slides](Defence_Slides.pdf) | A short overview and the effect of extending the forecast horizon. |
+| [Financial model](Financial_Model.xlsx) | Download the workbook. Start with Dashboard, then follow Inputs and WACC into Model. |
+| [Python model](Python_Model.py) | Cash flows, break-even calculation, Monte Carlo simulation and seven tests. |
+| [Test results](Test_Results.txt) | Numerical output, comparison with Excel and individual test outcomes. |
 
-The investment decision depends on the horizon. The main valuation assigns no terminal value. A separate continuation calculation assumes that year-five profitability persists and yields a positive NPV of approximately $130,000. The final slide sets out the assumptions behind that reversal.
+## Interpreting the results
 
-## Replication files
+The five-year valuation excludes terminal value. The final slide shows how a continuation scenario raises NPV to about $130,000 if year-five profitability persists.
 
-- [Excel workbook](Financial_Model.xlsx) — download and open in Excel. Start with Dashboard, then inspect Inputs, WACC and Model.
-- [Python model](model.py) — valuation, break-even calculation, Monte Carlo simulation and reconciliation.
-- [Tests](test_model.py) · [Package versions](requirements.txt) · [Reference output](results.txt)
+Three of 10,000 simulated outcomes produced a positive NPV. This frequency depends on the assumed input distributions and their dependence. The strongest associations with NPV were the number of funded users and utilisation.
 
-Download the repository using **Code → Download ZIP** and extract it. Run the following in the extracted folder with Python 3.12 in a clean environment.
+## Reproducing the analysis
+
+Download and extract the repository. In a clean Python 3.12 environment, run these commands from the extracted folder.
 
 ```bash
-python -m pip install -r requirements.txt
-python model.py
-python -m unittest -v test_model
+python -m pip install numpy==2.3.5 scipy==1.17.0 openpyxl==3.1.5
+python Python_Model.py
+python Python_Model.py --test
 ```
 
-Keep the original workbook alongside the script. Python reads stored cell values. If you change assumptions, recalculate and save a separate copy in Excel. The tests target the original inputs.
+The script reads cached Excel values and checks three scenarios and 84 sensitivity cases. The simulation uses PCG64 with seed 42. For the conservative case, Python reports a numerical IRR of −95.2%. The workbook and Appendix mark it as n/m. The investment decision uses NPV.
 
-## Reading the results
-
-| Scenario | Five-year NPV (USD thousands) |
-|---|---:|
-| Conservative | −967 |
-| Base | −570 |
-| Optimistic | +426 |
-
-The supplement extends the thesis with 10,000 draws (PCG64, seed 42). Three yielded positive NPV under the specified input distributions. This frequency depends on the model assumptions. It is not an empirical estimate of commercial success.
-
-The script checks cash flows and NPV against stored Excel results for three scenarios and 84 sensitivity cases. It also checks the break-even multiple and selected simulation statistics. For the conservative scenario, Python prints the numerical IRR of −95.2%. Table 1 of the supplement follows the workbook's reporting convention of “n/m”. The investment decision uses NPV.
-
-Personal identifiers have been removed from the public copies. The full thesis is held privately. The computational supplement includes the research disclosures and instructions for replication.
+This repository contains the computational supplement to an undergraduate thesis at Eötvös Loránd University. The full thesis is private.

@@ -1,0 +1,36 @@
+DeFi lending platform: capital budgeting results
+----------------------------------------------------
+Conservative  NPV -0.967 USD m   IRR -95.2%
+Base          NPV -0.570 USD m   IRR -17.4%
+Optimistic    NPV +0.426 USD m   IRR +26.9%
+WACC (base)            13.46%
+Break-even volume      2.47 x expected volume
+----------------------------------------------------
+Monte Carlo            10,000 draws, seed 42, rho 0.5
+Mean NPV               -0.544 USD m
+5% / 95% NPV           -0.728 / -0.324 USD m
+Positive NPV outcomes  3 of 10,000
+Exact 95% interval     0.0062% to 0.0876%
+Rank sensitivity of NPV (Spearman):
+  Users                  +0.75
+  Utilisation            +0.54
+  CAPEX                  -0.38
+  Cash cost / revenue    -0.33
+  Balance per user       +0.26
+  Interest spread        +0.15
+  WACC                   -0.04
+----------------------------------------------------
+Excel reconciliation   max error 3.1e-15 USD m (84 sensitivity cases, 3 scenarios)
+
+test_break_even_residual (__main__.ModelTests.test_break_even_residual) ... ok
+test_cashflow_identity_and_loss_tax (__main__.ModelTests.test_cashflow_identity_and_loss_tax) ... ok
+test_irr_root_handling (__main__.ModelTests.test_irr_root_handling) ... ok
+test_neutral_controls_and_scenario_cashflows (__main__.ModelTests.test_neutral_controls_and_scenario_cashflows) ... ok
+test_reference_workbook_and_simulation (__main__.ModelTests.test_reference_workbook_and_simulation) ... ok
+test_sampling_reproducibility_and_support (__main__.ModelTests.test_sampling_reproducibility_and_support) ... ok
+test_sampling_size_and_invalid_arguments (__main__.ModelTests.test_sampling_size_and_invalid_arguments) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.863s
+
+OK
